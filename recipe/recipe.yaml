@@ -2,8 +2,9 @@ schema_version: 1
 
 context:
   name: pysplashsurf
-  version: "0.14.2"
-  tag: "v0.14.1"
+  version: "0.14.2.0"
+  # pysplashsurf versions add a fourth number to the upstream tag (v0.14.2)
+  tag: v${{ (version | split("."))[:3] | join(".") }}
 
 package:
   name: ${{ name|lower }}
@@ -11,13 +12,7 @@ package:
 
 source:
   url: https://github.com/InteractiveComputerGraphics/splashsurf/archive/refs/tags/${{ tag }}.tar.gz
-  sha256: 95f140816d1b0038af9afeb6b57984820badfd960db8bb95968aff02dfc42e73
-  patches:
-    # Upstream .cargo/config.toml sets target-cpu=native, so the binary only
-    # runs on CPUs like the build machine (e.g. AVX-512). Remove this patch
-    # once upstream drops it from .cargo/config.toml:
-    # https://github.com/InteractiveComputerGraphics/splashsurf/issues/243
-    - 0001-drop-target-cpu-native.patch
+  sha256: 0ad270a7db335f597c32ebcf09b6953f460b6f0f30b4044124223f2a4f486b4f
 
 build:
   number: 0
