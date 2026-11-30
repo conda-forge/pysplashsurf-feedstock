@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: pysplashsurf
-  version: "0.14.1.0"
+  version: "0.14.2"
   tag: "v0.14.1"
 
 package:
@@ -20,7 +20,7 @@ source:
     - 0001-drop-target-cpu-native.patch
 
 build:
-  number: 3
+  number: 0
   script:
     - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
     - cd pysplashsurf
