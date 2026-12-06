@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: pysplashsurf
-  version: "0.14.2.0"
+  version: "0.15.0"
   # pysplashsurf versions add a fourth number to the upstream tag (v0.14.2)
   tag: v${{ (version | split("."))[:3] | join(".") }}
 
@@ -12,7 +12,7 @@ package:
 
 source:
   url: https://github.com/InteractiveComputerGraphics/splashsurf/archive/refs/tags/${{ tag }}.tar.gz
-  sha256: 0ad270a7db335f597c32ebcf09b6953f460b6f0f30b4044124223f2a4f486b4f
+  sha256: f1e3cfaef51982489e33c5596cf0e1b1bd93f5d90a3f46d50261478d1c59254f
 
 build:
   number: 0
