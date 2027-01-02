@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: pysplashsurf
-  version: "0.15.0"
+  version: "0.16.0"
   # pysplashsurf versions add a fourth number to the upstream tag (v0.14.2)
   tag: v${{ (version | split("."))[:3] | join(".") }}
 
@@ -12,7 +12,7 @@ package:
 
 source:
   url: https://github.com/InteractiveComputerGraphics/splashsurf/archive/refs/tags/${{ tag }}.tar.gz
-  sha256: f1e3cfaef51982489e33c5596cf0e1b1bd93f5d90a3f46d50261478d1c59254f
+  sha256: 4b18333cf34788e5cd23ddc926be2e972edec81454aeb10512543991e7154760
 
 build:
   number: 0
@@ -54,7 +54,7 @@ tests:
       run:
         - pip
         - python
-  # Guard: the linux-64 extension must not contain AVX-512 instructions.
+  # Guard: the linux-64 extension must run on CPUs without AVX-512.
   - if: linux and x86_64
     then:
       script:
